@@ -10,7 +10,7 @@
 - **多种模式**: 主体分割、全粒度分割、SAM3 直接使用
 - **智能去重**: 基于 IoU 的全局去重机制
 - **简洁架构**: src/ 布局，模块化设计
-- ![全粒度分割示意](data/output/example_full_granularityexample.png)
+- ![全粒度分割示意](data/output/example_full_granularity.png)
 ## 项目结构
 
 ```
