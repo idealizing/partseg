@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PARTSEGMENT_SAM3_CHECKPOINT=/models/sam3.pt
+      - PARTSEGMENT_VLM_API_KEY=${VLM_API_KEY}
+      - PARTSEGMENT_VLM_API_BASE=${VLM_API_BASE:-https://api.openai.com/v1}
+      - PARTSEGMENT_VLM_MODEL=${VLM_MODEL:-gpt-4o}
+      - PARTSEGMENT_DEVICE=${DEVICE:-cuda}
+    volumes:
+      - model-cache:/models
+      - uploads:/app/uploads
+      - output:/app/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  model-cache:
+  uploads:
+  output:

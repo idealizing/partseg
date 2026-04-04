@@ -1,0 +1,32 @@
+# CITATION.cff - Citation file format for PartSegment
+
+cff-version: 1.2.0
+title: PartSegment
+message: >-
+  If you use this software, please cite it using these metadata.
+type: software
+authors:
+  - family-names: idealizing
+    given-names: ""
+    email: idealizing@users.noreply.github.com
+url: https://github.com/idealizing/PartSegment
+repository: https://github.com/idealizing/PartSegment
+repository-artifact: https://github.com/idealizing/PartSegment
+repository-code: https://github.com/idealizing/PartSegment
+abstract: >-
+  PartSegment is a powerful automated part segmentation toolkit based on SAM3 
+  and Vision-Language Models (VLM) for hierarchical object decomposition. 
+  It provides a unified framework for fine-grained image segmentation with 
+  automatic part discovery capabilities.
+keywords:
+  - image-segmentation
+  - part-segmentation
+  - sam3
+  - vision-language-model
+  - object-decomposition
+  - hierarchical-segmentation
+  - deep-learning
+  - computer-vision
+license: MIT
+version: 1.0.0
+date-released: 2026-04-04

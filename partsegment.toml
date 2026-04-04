@@ -1,0 +1,8 @@
+[project]
+name = "PartSegment"
+version = "1.0.0"
+
+[tool.partsegment]
+sam3_checkpoint = ""
+vlm_api_key = ""
+device = "cuda"
